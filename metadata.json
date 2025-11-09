@@ -1,0 +1,7 @@
+{
+  "name": "Dax AI",
+  "description": "Dax AI is a next-generation mobile artificial intelligence assistant powered by the Gemini engine. It provides conversational intelligence, real-time data handling, and advanced natural interaction through a sleek, minimal, and modern design.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

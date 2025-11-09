@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dax AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
+  }
+}
+</script>
+<style>
+    .animated-colorful-bg {
+        background: linear-gradient(270deg, #4f46e5, #7c3aed, #db2777);
+        background-size: 400% 400%;
+        animation: gradient-animation 10s ease infinite;
+    }
+
+    .ios-animated-bg {
+        background: linear-gradient(45deg, #ff2d55, #ff9500, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de);
+        background-size: 600% 600%;
+        animation: gradient-animation 8s ease infinite;
+    }
+
+    @keyframes gradient-animation {
+        0%{background-position:0% 50%}
+        50%{background-position:100% 50%}
+        100%{background-position:0% 50%}
+    }
+
+    .animated-text-gradient {
+        background: linear-gradient(270deg, #4f46e5, #7c3aed, #db2777);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradient-animation 10s ease infinite;
+    }
+
+    .nature-bg {
+        background: linear-gradient(135deg, #15803d, #16a34a, #22c55e, #14532d);
+        background-size: 400% 400%;
+        animation: nature-animation 18s ease infinite;
+    }
+
+    @keyframes nature-animation {
+        0%{background-position:0% 50%}
+        50%{background-position:100% 50%}
+        100%{background-position:0% 50%}
+    }
+
+    .galaxy-bg {
+        background-color: #0c0a18;
+        background-image:
+            radial-gradient(ellipse at top, rgba(118, 7, 153, 0.4) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom, rgba(7, 15, 153, 0.4) 0%, transparent 50%);
+        position: relative;
+        overflow: hidden;
+    }
+    .galaxy-bg::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="stars" patternUnits="userSpaceOnUse" width="50" height="50"><circle cx="10" cy="10" r="1.5" fill="white" opacity="0.8"/><circle cx="35" cy="35" r="1" fill="white" opacity="0.6"/><circle cx="20" cy="40" r="0.5" fill="white" opacity="0.9"/></pattern></defs><rect width="100%" height="100%" fill="url(%23stars)"/></svg>');
+        animation: stars-animation 100s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes stars-animation {
+        from { transform: translateY(0); }
+        to { transform: translateY(-500px); }
+    }
+
+    @keyframes scale-wave {
+      0%, 100% {
+        transform: scale(0.5);
+        opacity: 0.5;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+    }
+    
+    .animate-scale-wave {
+      animation: scale-wave 1.4s infinite ease-in-out;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fade-in 0.5s ease-out forwards;
+    }
+    @keyframes pulse-red {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+      }
+    }
+    .animate-pulse-red {
+      animation: pulse-red 1.5s infinite;
+    }
+
+    /* --- Bubble Background Styles --- */
+    .bubble-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .bubble {
+        position: absolute;
+        bottom: -150px; /* Start below the screen */
+        background-color: var(--bubble-color, rgba(255, 255, 255, 0.1));
+        border-radius: 50%;
+        animation: rise 25s infinite linear;
+        box-shadow: 0 0 10px var(--bubble-glow, rgba(255, 255, 255, 0.2)), 0 0 20px var(--bubble-glow, rgba(255, 255, 255, 0.1));
+    }
+
+    @keyframes rise {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0.8;
+        }
+        100% {
+            transform: translateY(-120vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+    
+    /* Pre-defined variations for bubbles */
+    .bubble:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-duration: 15s; animation-delay: 0s; }
+    .bubble:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-duration: 12s; animation-delay: 2s; }
+    .bubble:nth-child(3) { left: 25%; width: 50px; height: 50px; animation-duration: 18s; animation-delay: 4s; }
+    .bubble:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-duration: 22s; animation-delay: 0s; }
+    .bubble:nth-child(5) { left: 55%; width: 35px; height: 35px; animation-duration: 25s; animation-delay: 1s; }
+    .bubble:nth-child(6) { left: 65%; width: 45px; height: 45px; animation-duration: 14s; animation-delay: 3s; }
+    .bubble:nth-child(7) { left: 75%; width: 90px; height: 90px; animation-duration: 20s; animation-delay: 2s; }
+    .bubble:nth-child(8) { left: 85%; width: 25px; height: 25px; animation-duration: 10s; animation-delay: 5s; }
+    .bubble:nth-child(9) { left: 50%; width: 40px; height: 40px; animation-duration: 16s; animation-delay: 7s; }
+    .bubble:nth-child(10) { left: 90%; width: 70px; height: 70px; animation-duration: 19s; animation-delay: 1s; }
+    .bubble:nth-child(11) { left: 5%; width: 40px; height: 40px; animation-duration: 23s; animation-delay: 5s; }
+    .bubble:nth-child(12) { left: 15%; width: 55px; height: 55px; animation-duration: 17s; animation-delay: 8s; }
+    .bubble:nth-child(13) { left: 30%; width: 20px; height: 20px; animation-duration: 11s; animation-delay: 1s; }
+    .bubble:nth-child(14) { left: 45%; width: 75px; height: 75px; animation-duration: 24s; animation-delay: 6s; }
+    .bubble:nth-child(15) { left: 60%; width: 50px; height: 50px; animation-duration: 13s; animation-delay: 9s; }
+    .bubble:nth-child(16) { left: 70%; width: 30px; height: 30px; animation-duration: 15s; animation-delay: 4s; }
+    .bubble:nth-child(17) { left: 80%; width: 65px; height: 65px; animation-duration: 21s; animation-delay: 7s; }
+    .bubble:nth-child(18) { left: 95%; width: 25px; height: 25px; animation-duration: 12s; animation-delay: 2s; }
+    .bubble:nth-child(19) { left: 35%; width: 45px; height: 45px; animation-duration: 19s; animation-delay: 0s; }
+    .bubble:nth-child(20) { left: 5%; width: 85px; height: 85px; animation-duration: 26s; animation-delay: 3s; }
+    .bubble:nth-child(21) { left: 22%; width: 22px; height: 22px; animation-duration: 10s; animation-delay: 6s; }
+    .bubble:nth-child(22) { left: 38%; width: 38px; height: 38px; animation-duration: 20s; animation-delay: 8s; }
+    .bubble:nth-child(23) { left: 58%; width: 58px; height: 58px; animation-duration: 14s; animation-delay: 1s; }
+    .bubble:nth-child(24) { left: 72%; width: 72px; height: 72px; animation-duration: 22s; animation-delay: 4s; }
+    .bubble:nth-child(25) { left: 88%; width: 28px; height: 28px; animation-duration: 16s; animation-delay: 9s; }
+    
+    /* --- Theme Variables for Bubbles --- */
+    :root { /* Default fallback */
+      --bubble-color: rgba(255, 255, 255, 0.1);
+      --bubble-glow: rgba(255, 255, 255, 0.2);
+    }
+    .theme-colorful { --bubble-color: rgba(253, 224, 71, 0.2); --bubble-glow: rgba(253, 224, 71, 0.4); }
+    .theme-nature { --bubble-color: rgba(190, 242, 100, 0.2); --bubble-glow: rgba(190, 242, 100, 0.4); }
+    .theme-galaxy { --bubble-color: rgba(196, 181, 253, 0.2); --bubble-glow: rgba(196, 181, 253, 0.4); }
+    .theme-black { --bubble-color: rgba(96, 165, 250, 0.2); --bubble-glow: rgba(96, 165, 250, 0.4); }
+    .theme-dark-green { --bubble-color: rgba(163, 230, 53, 0.2); --bubble-glow: rgba(163, 230, 53, 0.4); }
+    .theme-yellow { --bubble-color: rgba(217, 119, 6, 0.2); --bubble-glow: rgba(217, 119, 6, 0.4); }
+    /* New Bubble Themes */
+    .theme-aurora-flow { --bubble-color: rgba(56, 189, 248, 0.2); --bubble-glow: rgba(56, 189, 248, 0.4); }
+    .theme-neo-lux { --bubble-color: rgba(244, 114, 182, 0.2); --bubble-glow: rgba(244, 114, 182, 0.4); }
+    .theme-velvet-motion { --bubble-color: rgba(167, 139, 250, 0.2); --bubble-glow: rgba(167, 139, 250, 0.4); }
+    .theme-golden-pulse { --bubble-color: rgba(252, 211, 77, 0.2); --bubble-glow: rgba(252, 211, 77, 0.4); }
+    .theme-diamond-drift { --bubble-color: rgba(224, 231, 255, 0.2); --bubble-glow: rgba(224, 231, 255, 0.4); }
+    .theme-cyber-nova { --bubble-color: rgba(34, 211, 238, 0.2); --bubble-glow: rgba(34, 211, 238, 0.4); }
+    .theme-holo-grid { --bubble-color: rgba(5, 255, 255, 0.2); --bubble-glow: rgba(5, 255, 255, 0.4); }
+    .theme-plasma-core { --bubble-color: rgba(255, 20, 147, 0.2); --bubble-glow: rgba(255, 20, 147, 0.4); }
+    .theme-quantum-stream { --bubble-color: rgba(0, 255, 127, 0.2); --bubble-glow: rgba(0, 255, 127, 0.4); }
+    .theme-vortex-loop { --bubble-color: rgba(255, 0, 255, 0.2); --bubble-glow: rgba(255, 0, 255, 0.4); }
+    .theme-beige-breeze { --bubble-color: rgba(214, 199, 180, 0.2); --bubble-glow: rgba(214, 199, 180, 0.4); }
+    .theme-dark-mist { --bubble-color: rgba(156, 163, 175, 0.2); --bubble-glow: rgba(156, 163, 175, 0.4); }
+    .theme-serenity-flow { --bubble-color: rgba(253, 186, 116, 0.2); --bubble-glow: rgba(253, 186, 116, 0.4); }
+    .theme-ocean-drift { --bubble-color: rgba(14, 165, 233, 0.2); --bubble-glow: rgba(14, 165, 233, 0.4); }
+    .theme-cloud-fade { --bubble-color: rgba(229, 231, 235, 0.2); --bubble-glow: rgba(229, 231, 235, 0.4); }
+    .theme-prism-dance { --bubble-color: rgba(255, 255, 0, 0.2); --bubble-glow: rgba(255, 255, 0, 0.4); }
+    .theme-galaxy-ink { --bubble-color: rgba(216, 180, 254, 0.2); --bubble-glow: rgba(216, 180, 254, 0.4); }
+    .theme-lava-motion { --bubble-color: rgba(255, 165, 0, 0.2); --bubble-glow: rgba(255, 165, 0, 0.4); }
+    .theme-spectrum-flow { --bubble-color: rgba(255, 0, 0, 0.2); --bubble-glow: rgba(255, 0, 0, 0.4); }
+    .theme-dream-wave { --bubble-color: rgba(255, 105, 180, 0.2); --bubble-glow: rgba(255, 105, 180, 0.4); }
+    
+    /* Onboarding Animations */
+    @keyframes slide-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-in-up {
+      animation: slide-in-up 0.6s ease-out forwards;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: var(--caret-color, white); }
+    }
+    .typing-text {
+      overflow: hidden;
+      white-space: nowrap;
+      animation: typing 2.5s steps(40, end) forwards;
+    }
+    .typing-cursor {
+        display: inline-block;
+        vertical-align: bottom;
+        width: 2px;
+        height: 1.2em;
+        margin-left: 2px;
+        background-color: var(--caret-color, white);
+        animation: blink-caret .75s step-end infinite;
+    }
+
+    /* --- Splash Screen Animations --- */
+    @keyframes splash-fade-out {
+        0%, 85% { opacity: 1; }
+        100% { opacity: 0; pointer-events: none; }
+    }
+    .animate-splash-fade-out {
+        animation: splash-fade-out 4s ease-in forwards;
+    }
+
+    @keyframes logo-icon-piece-anim {
+        from { transform: translateX(-100px) rotate(-180deg) scale(0); opacity: 0; }
+        to { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    .animate-logo-icon-piece {
+        animation: logo-icon-piece-anim 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        animation-delay: 0.2s;
+    }
+
+    @keyframes logo-dax-piece-anim {
+        from { transform: translateY(-80px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-logo-dax-piece {
+        animation: logo-dax-piece-anim 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        animation-delay: 0.5s;
+    }
+
+    @keyframes logo-ai-piece-anim {
+        from { transform: translateY(80px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-logo-ai-piece {
+        animation: logo-ai-piece-anim 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        animation-delay: 0.7s;
+    }
+    
+    /* --- New Animated Themes --- */
+    @keyframes slow-gradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    @keyframes pulse { 0%, 100% { background-size: 100% 100%; } 50% { background-size: 110% 110%; } }
+    @keyframes shimmer { 0% { transform: translateX(-100%) skewX(-20deg); } 100% { transform: translateX(200%) skewX(-20deg); } }
+    @keyframes rotate-3d { 0% { transform: perspective(1000px) rotateY(0deg); } 100% { transform: perspective(1000px) rotateY(360deg); } }
+    @keyframes flowing-particles { 0% { background-position: 0 0; } 100% { background-position: 100% 100%; } }
+    @keyframes rotate-bg { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes moving-lines { 0% { background-position: 0 0; } 100% { background-position: 100px 100px; } }
+
+    /* Luxury & Elegant */
+    .aurora-flow-bg { background: linear-gradient(-45deg, #0e7490, #155e75, #4a044e, #2e1065); background-size: 400% 400%; animation: slow-gradient 15s ease infinite; }
+    .neo-lux-bg { background: linear-gradient(120deg, #1f2937, #374151); position: relative; overflow: hidden; }
+    .neo-lux-bg::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(100deg, transparent, rgba(236, 72, 153, 0.3), transparent); animation: shimmer 8s infinite linear; }
+    .velvet-motion-bg { background: radial-gradient(circle, #2d3748, #1a202c); animation: pulse 10s ease-in-out infinite; }
+    .golden-pulse-bg { background: radial-gradient(circle, #fcd34d, #b45309); animation: pulse 8s ease-in-out infinite; }
+    .diamond-drift-bg { background-color: #e0e7ff; background-image: linear-gradient(30deg, #a5b4fc 12%, transparent 12.5%, transparent 87%, #a5b4fc 87.5%, #a5b4fc), linear-gradient(150deg, #a5b4fc 12%, transparent 12.5%, transparent 87%, #a5b4fc 87.5%, #a5b4fc), linear-gradient(30deg, #a5b4fc 12%, transparent 12.5%, transparent 87%, #a5b4fc 87.5%, #a5b4fc), linear-gradient(150deg, #a5b4fc 12%, transparent 12.5%, transparent 87%, #a5b4fc 87.5%, #a5b4fc), linear-gradient(60deg, #d1d5db 25%, transparent 25.5%, transparent 75%, #d1d5db 75%, #d1d5db), linear-gradient(60deg, #d1d5db 25%, transparent 25.5%, transparent 75%, #d1d5db 75%, #d1d5db); background-size: 80px 140px; background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px; animation: slow-gradient 20s ease infinite; }
+
+    /* Modern Tech & Futuristic */
+    .cyber-nova-bg { background-color: #030712; background-image: linear-gradient(45deg, #0ea5e9 25%, transparent 25%), linear-gradient(-45deg, #0ea5e9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #0ea5e9 75%), linear-gradient(-45deg, transparent 75%, #0ea5e9 75%); background-size: 60px 60px; animation: moving-lines 5s linear infinite; }
+    .holo-grid-bg { background: #000; perspective: 400px; }
+    .holo-grid-bg::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(rgba(0,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,0.3) 1px, transparent 1px); background-size: 40px 40px; animation: rotate-3d 30s linear infinite; }
+    .plasma-core-bg { background-color: #111827; background-image: radial-gradient(circle at 25% 25%, #db2777, transparent 40%), radial-gradient(circle at 75% 75%, #4f46e5, transparent 40%); background-size: 200% 200%; animation: slow-gradient 10s ease-in-out infinite alternate; }
+    .quantum-stream-bg { background-color: #020617; background-image: radial-gradient(#059669 1px, transparent 0); background-size: 30px 30px; animation: flowing-particles 4s linear infinite; }
+    .vortex-loop-bg { background: #1e1b4b; position: relative; overflow: hidden; }
+    .vortex-loop-bg::before { content: ""; position: absolute; width: 200%; height: 200%; top: -50%; left: -50%; background: conic-gradient(from 90deg at 50% 50%, #c026d3, #7c3aed, #4f46e5, #c026d3); animation: rotate-bg 10s linear infinite; }
+
+    /* Soft & Minimal */
+    .beige-breeze-bg { background: linear-gradient(135deg, #f5f5f4, #e7e5e4); position: relative; overflow: hidden; }
+    .beige-breeze-bg::before { content: ''; position: absolute; width: 100%; height: 100%; background-image: radial-gradient(rgba(168, 162, 158, 0.4) 0.5px, transparent 0); background-size: 25px 25px; animation: stars-animation 120s linear infinite; }
+    .dark-mist-bg { background: linear-gradient(180deg, #1f2937, #111827); animation: slow-gradient 20s ease infinite; }
+    .serenity-flow-bg { background: linear-gradient(-45deg, #fecdd3, #fbcfe8, #d8b4fe, #a5b4fc); background-size: 400% 400%; animation: slow-gradient 18s ease infinite; }
+    .ocean-drift-bg { background: linear-gradient(45deg, #0c4a6e, #0369a1, #0ea5e9); background-size: 200% 200%; animation: slow-gradient 12s ease infinite; }
+    .cloud-fade-bg { background-color: #60a5fa; background-image: radial-gradient(circle at 10% 20%, #eff6ff, transparent 50%), radial-gradient(circle at 80% 90%, #dbeafe, transparent 50%), radial-gradient(circle at 50% 50%, #e0e7ff, transparent 60%); background-size: 300% 300%; animation: slow-gradient 25s ease-in-out infinite alternate; }
+
+    /* Colorful & Artistic */
+    .prism-dance-bg { background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet); background-size: 600% 600%; animation: slow-gradient 8s ease infinite; }
+    .galaxy-ink-bg { background: #1e1b4b; background-image: radial-gradient(circle at 10% 90%, #a855f7, transparent 30%), radial-gradient(circle at 90% 10%, #4338ca, transparent 30%); background-size: 200% 200%; animation: slow-gradient 15s ease-in-out infinite alternate; }
+    .lava-motion-bg { background: linear-gradient(125deg, #fb923c, #f97316, #ea580c, #c2410c, #450a0a); background-size: 300% 300%; animation: slow-gradient 10s ease infinite; }
+    .spectrum-flow-bg { background-color: #121212; background-image: repeating-linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000); background-size: 200% 200%; background-clip: text; -webkit-background-clip: text; color: transparent; animation: slow-gradient 6s linear infinite; }
+    .dream-wave-bg { background: linear-gradient(to top, #f472b6, #e879f9, #a78bfa); animation: slow-gradient 12s ease-in-out infinite alternate; }
+</style>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
